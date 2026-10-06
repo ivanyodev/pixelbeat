@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Componente: Panel del reproductor
+   Bloque: player-panel
+   ========================================================================== */
+
+.player-panel {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: 88px;
+  z-index: var(--z-panel);
+  width: min(340px, calc(100vw - 36px));
+  max-height: calc(100% - 110px);
+  overflow: auto;
+  background: var(--color-panel);
+  border: 1px solid var(--color-magenta);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-magenta);
+  transform-origin: bottom right;
+  transition: var(--transition-panel);
+}
+
+/* Estado oculto */
+.player-panel[hidden] {
+  display: block;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Botón de cierre (esquina superior derecha) */
+.player-panel__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.player-panel__close:hover {
+  color: var(--color-magenta);
+  background: #ff2bd622;
+}
+
+.player-panel__close:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* Título de la pista actual */
+.player-panel__now {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 0 var(--space-md);
+  padding-right: 28px; /* espacio para el botón de cierre */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-cyan);
+}
+
+/* Móvil: panel casi a pantalla completa, con margen mínimo lateral */
+@media (max-width: 640px) {
+  .player-panel {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    top: max(10px, env(safe-area-inset-top));
+    width: auto;
+    max-height: none;
+    border-radius: var(--radius-md);
+    transform-origin: center center;
+  }
+
+  .player-panel[hidden] {
+    transform: scale(0.92);
+  }
+}
+
+/* Botón de carga de archivos */
+.player-panel__file {
+  display: block;
+  text-align: center;
+  padding: var(--space-sm);
+  border: 1px dashed var(--color-cyan);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: var(--space-md);
+}
+
+.player-panel__file input {
+  display: none;
+}
+
+/* Lista de pistas */
+.player-panel__list {
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  max-height: 150px;
+  overflow: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  /* Ocultar barra de desplazamiento; el scroll sigue activo */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge legacy */
+}
+
+.player-panel__list::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.player-panel__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 7px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #22123f;
+}
+
+.player-panel__track-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-panel__track:hover {
+  background: #24104a;
+}
+
+.player-panel__track--active {
+  background: var(--color-magenta);
+  color: #190015;
+  font-weight: 600;
+}
+
+.player-panel__track--empty {
+  cursor: default;
+  color: var(--color-muted);
+}
+
+.player-panel__remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.player-panel__remove:hover {
+  opacity: 1;
+  background: #ff2bd633;
+  color: var(--color-magenta);
+}
+
+.player-panel__track--active .player-panel__remove:hover {
+  background: #19001533;
+  color: #190015;
+}
+
+/* Controles de reproducción */
+.player-panel__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.player-panel__btn {
+  width: 44px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-cyan);
+  background: transparent;
+  color: var(--color-cyan);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.player-panel__btn--play {
+  width: 64px;
+  background: var(--color-cyan);
+  color: var(--color-cyan-dark);
+}
+
+/* Barra de progreso + tiempos */
+.player-panel__progress {
+  display: grid;
+  grid-template-columns: 42px 1fr 48px;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.player-panel__time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.player-panel__seek {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--color-magenta);
+}
+
+/* Controles de rango (volumen / velocidad) */
+.player-panel__range {
+  display: grid;
+  grid-template-columns: 78px 1fr 40px;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 12px;
+  margin: var(--space-xs) 0;
+}
+
+.player-panel__range input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-magenta);
+}
+
+/* Checkbox de autoplay */
+.player-panel__checkbox {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  font-size: 13px;
+  margin-top: var(--space-md);
+}
+
+/* Sección de efectos visuales */
+.player-panel__effects {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm) 0 0;
+  border: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.player-panel__effects-title {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.player-panel__checkbox--inline {
+  margin-top: var(--space-sm);
+}

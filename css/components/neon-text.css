@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Componente: Neon Text
+   Bloque: neon-text
+   ========================================================================== */
+
+.neon-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(1);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  /* Ajustado a "PIXEL BEAT" (más largo que DISCO); el JS escala desde ~0.88 */
+  font-size: clamp(18px, 5.2vmin, 88px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--color-neon-text);
+  text-shadow: var(--glow-magenta);
+  will-change: transform;
+  /* Por encima de haces y canvas; por debajo del estrobo */
+  z-index: 15;
+}
+
+.neon-text__letter {
+  display: inline-block;
+  animation: neon-text-flick 6s steps(1) infinite;
+}
+
+.neon-text__space {
+  display: inline-block;
+  width: 0.35em;
+}
+
+.neon-text__letter:nth-child(2) {
+  animation-duration: 4.3s;
+  animation-delay: -1s;
+}
+
+.neon-text__letter:nth-child(3) {
+  animation-duration: 7.7s;
+  animation-delay: -3s;
+}
+
+.neon-text__letter:nth-child(4) {
+  animation-duration: 3.1s;
+  animation-delay: -2s;
+}
+
+.neon-text__letter:nth-child(5) {
+  animation-duration: 5.2s;
+  animation-delay: -4s;
+}
+
+.neon-text__letter:nth-child(6) {
+  animation-duration: 6.4s;
+  animation-delay: -0.5s;
+}
+
+.neon-text__letter:nth-child(8) {
+  animation-duration: 4.8s;
+  animation-delay: -2.5s;
+}
+
+.neon-text__letter:nth-child(9) {
+  animation-duration: 5.9s;
+  animation-delay: -1.5s;
+}
+
+.neon-text__letter:nth-child(10) {
+  animation-duration: 3.6s;
+  animation-delay: -3.5s;
+}
+
+.neon-text__letter:nth-child(11) {
+  animation-duration: 7.1s;
+  animation-delay: -0.8s;
+}
+
+/* Modificador: audio en reproducción — desactiva por completo el parpadeo */
+.neon-text--playing .neon-text__letter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Modificador: estado peak (pico de volumen) */
+.neon-text--peak {
+  color: var(--color-white);
+  text-shadow: var(--glow-peak);
+  -webkit-text-stroke: 2px var(--color-peak-stroke);
+}
+
+.neon-text--peak .neon-text__letter {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes neon-text-flick {
+  0%,
+  6%,
+  8%,
+  40%,
+  43%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  7%,
+  41%,
+  44% {
+    opacity: 0.08;
+  }
+  42% {
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  71% {
+    opacity: 0.15;
+    transform: translateX(-3px);
+  }
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-text__letter {
+    animation: none;
+  }
+}

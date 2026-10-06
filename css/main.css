@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Disco Reproductor MP3 — Hoja de estilos principal
+   Importa todos los módulos CSS en el orden correcto
+   ========================================================================== */
+
+/* Base */
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+@import url('./base/typography.css');
+
+/* Layout */
+@import url('./layout/app.css');
+
+/* Componentes */
+@import url('./components/neon-text.css');
+@import url('./components/strobe.css');
+@import url('./components/fab.css');
+@import url('./components/player-panel.css');
+@import url('./components/smoke-cannon.css');
+@import url('./components/stage-lights.css');

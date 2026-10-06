@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- SEO primario -->
+  <title>PIXEL BEAT — Reproductor MP3 con visualización de discoteca</title>
+  <meta name="description" content="PIXEL BEAT es un reproductor MP3 en el navegador con visualizaciones reactivas al audio: neón, láseres, estroboscopio, luces de escenario, cañones de humo y espectro en tiempo real. Carga tus pistas locales y disfruta el show.">
+  <meta name="keywords" content="PIXEL BEAT, reproductor MP3, visualizador de audio, discoteca, neón, láseres, espectro, Web Audio API, música, DJ, visualizer">
+  <meta name="author" content="PIXEL BEAT">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0014">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="PIXEL BEAT">
+  <meta name="apple-mobile-web-app-title" content="PIXEL BEAT">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="PIXEL BEAT">
+  <meta property="og:title" content="PIXEL BEAT — Reproductor MP3 con visualización de discoteca">
+  <meta property="og:description" content="Reproduce tus MP3 con un escenario virtual: neón, láseres, estrobo, luces PAR, cañones de humo y espectro reactivo al beat.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:alt" content="PIXEL BEAT — visualización de discoteca con neón y láseres">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PIXEL BEAT — Reproductor MP3 con visualización de discoteca">
+  <meta name="twitter:description" content="Reproduce tus MP3 con un escenario virtual: neón, láseres, estrobo, luces PAR, cañones de humo y espectro reactivo al beat.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <meta name="twitter:image:alt" content="PIXEL BEAT — visualización de discoteca con neón y láseres">
+
+  <!-- Datos estructurados (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PIXEL BEAT",
+    "alternateName": "Pixel Beat",
+    "description": "Reproductor MP3 en el navegador con visualizaciones reactivas al audio inspiradas en una discoteca: neón, láseres, estroboscopio, luces de escenario, cañones de humo y espectro de frecuencias.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and Web Audio API",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Carga local de archivos MP3",
+      "Lista de reproducción",
+      "Visualización de espectro",
+      "Efectos de discoteca sincronizados al audio",
+      "Controles de volumen y velocidad"
+    ],
+    "inLanguage": "es"
+  }
+  </script>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos modulares -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Escenario principal: black-hole + texto neón + láseres + estrobo + cañones CO₂ + luces de escenario -->
+    <section id="stage" class="app__stage" aria-label="Animación">
+      <canvas id="black-hole" class="app__canvas" aria-hidden="true"></canvas>
+      <canvas id="lasers" class="app__canvas" aria-hidden="true"></canvas>
+      <h1 id="neon" class="neon-text" aria-label="PIXEL BEAT">PIXEL BEAT</h1>
+      <div id="strobe" class="strobe" aria-hidden="true"></div>
+
+      <!-- Luces de escenario (PAR / top truss) -->
+      <div id="stage-lights" class="stage-lights" aria-hidden="true"></div>
+
+      <!-- Cañones de humo CO₂ en la línea divisoria inferior -->
+      <div id="smoke-cannons" class="smoke-cannons" aria-hidden="true">
+        <canvas id="smoke-canvas" class="smoke-cannons__canvas"></canvas>
+
+        <div class="smoke-cannons__cannon smoke-cannons__cannon--pos-20">
+          <div class="smoke-cannons__head">
+            <div class="smoke-cannons__ring"></div>
+            <div class="smoke-cannons__led smoke-cannons__led--active" id="smoke-led-0"></div>
+          </div>
+          <div class="smoke-cannons__joint"></div>
+          <div class="smoke-cannons__base"></div>
+          <div class="smoke-cannons__foot"></div>
+        </div>
+
+        <div class="smoke-cannons__cannon smoke-cannons__cannon--pos-50">
+          <div class="smoke-cannons__head">
+            <div class="smoke-cannons__ring"></div>
+            <div class="smoke-cannons__led smoke-cannons__led--active" id="smoke-led-1"></div>
+          </div>
+          <div class="smoke-cannons__joint"></div>
+          <div class="smoke-cannons__base"></div>
+          <div class="smoke-cannons__foot"></div>
+        </div>
+
+        <div class="smoke-cannons__cannon smoke-cannons__cannon--pos-80">
+          <div class="smoke-cannons__head">
+            <div class="smoke-cannons__ring"></div>
+            <div class="smoke-cannons__led smoke-cannons__led--active" id="smoke-led-2"></div>
+          </div>
+          <div class="smoke-cannons__joint"></div>
+          <div class="smoke-cannons__base"></div>
+          <div class="smoke-cannons__foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barras de espectro -->
+    <section id="bars" class="app__bars" aria-label="Espectro">
+      <canvas id="spec" class="app__canvas" aria-hidden="true"></canvas>
+    </section>
+  </div>
+
+  <!-- Botón flotante -->
+  <button id="fab" class="fab" aria-label="Abrir reproductor" aria-expanded="false">♪</button>
+
+  <!-- Panel del reproductor -->
+  <div id="panel" class="player-panel" hidden>
+    <button id="panel-close" class="player-panel__close" type="button" aria-label="Cerrar reproductor">×</button>
+    <p id="now" class="player-panel__now">Sin pista</p>
+
+    <label class="player-panel__file">
+      Cargar archivos MP3
+      <input id="files" type="file" accept="audio/mpeg,.mp3" multiple>
+    </label>
+
+    <ul id="list" class="player-panel__list">
+      <li class="player-panel__track player-panel__track--empty">La lista está vacía</li>
+    </ul>
+
+    <div class="player-panel__controls">
+      <button id="prev" class="player-panel__btn" aria-label="Pista anterior">⏮</button>
+      <button id="play" class="player-panel__btn player-panel__btn--play" aria-label="Reproducir">▶</button>
+      <button id="next" class="player-panel__btn" aria-label="Pista siguiente">⏭</button>
+    </div>
+
+    <div class="player-panel__progress" role="group" aria-label="Progreso de la pista">
+      <span id="time-elapsed" class="player-panel__time">0:00</span>
+      <input id="seek" class="player-panel__seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Posición de reproducción">
+      <span id="time-remaining" class="player-panel__time">-0:00</span>
+    </div>
+
+    <label class="player-panel__range">
+      Volumen
+      <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8">
+      <output id="volo">80%</output>
+    </label>
+
+    <label class="player-panel__range">
+      Velocidad
+      <input id="spd" type="range" min="0.5" max="2" step="0.05" value="1">
+      <output id="spdo">1.00x</output>
+    </label>
+
+    <label class="player-panel__checkbox">
+      <input id="auto" type="checkbox" checked>
+      Reproducción automática
+    </label>
+
+    <fieldset class="player-panel__effects">
+      <legend class="player-panel__effects-title">Efectos visuales</legend>
+      <label class="player-panel__checkbox player-panel__checkbox--inline">
+        <input id="fx-black-hole" type="checkbox" checked>
+        Agujero negro
+      </label>
+      <label class="player-panel__checkbox player-panel__checkbox--inline">
+        <input id="fx-lasers" type="checkbox" checked>
+        Láseres
+      </label>
+      <label class="player-panel__checkbox player-panel__checkbox--inline">
+        <input id="fx-strobe" type="checkbox" checked>
+        Estroboscopio
+      </label>
+      <label class="player-panel__checkbox player-panel__checkbox--inline">
+        <input id="fx-smoke" type="checkbox" checked>
+        Cañón de humo
+      </label>
+      <label class="player-panel__checkbox player-panel__checkbox--inline">
+        <input id="fx-stage-lights" type="checkbox" checked>
+        Luces de escenario
+      </label>
+    </fieldset>
+  </div>
+
+  <!-- Módulo principal (ES Modules) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Componente: Strobe (flash de estroboscopio)
+   Bloque: strobe
+   ========================================================================== */
+
+.strobe {
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  opacity: 0;
+  pointer-events: none;
+  /* Siempre la capa superior del stage */
+  z-index: 30;
+}

@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Componente: Luces de escenario (PAR / LED battens)
+   Bloque: stage-lights
+   ========================================================================== */
+
+.stage-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 18px 28px 0;
+  pointer-events: none;
+  /* Housings: sobre haces, bajo neón y estrobo */
+  z-index: 8;
+}
+
+.stage-lights__set {
+  display: flex;
+  gap: 22px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(30, 30, 40, 0.75), rgba(10, 10, 15, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+/* Carcasa metálica de cada PAR */
+.stage-lights__light {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #3a3a42, #0a0a0e 70%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.9),
+    0 3px 8px rgba(0, 0, 0, 0.8);
+  transition: box-shadow 0.18s ease;
+  --color: #fff;
+  --glow: 255, 255, 255;
+  --dimmer: 0;
+}
+
+.stage-lights__light[data-color="red"]     { --color: #ff2b1c; --glow: 255, 43, 28; }
+.stage-lights__light[data-color="blue"]    { --color: #2b7bff; --glow: 43, 123, 255; }
+.stage-lights__light[data-color="yellow"]  { --color: #ffd400; --glow: 255, 212, 0; }
+.stage-lights__light[data-color="green"]   { --color: #1eff6b; --glow: 30, 255, 107; }
+.stage-lights__light[data-color="magenta"] { --color: #ff2bd0; --glow: 255, 43, 208; }
+
+/* Lente */
+.stage-lights__light::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.2), transparent 45%),
+    radial-gradient(circle at 50% 50%, #0a0a0e 0%, #050505 100%);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Estado encendido — intensidad modulada por --dimmer (FFT / RMS) */
+.stage-lights__light--on::before {
+  background:
+    radial-gradient(circle at 40% 35%, #ffffff 0%, var(--color) 25%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 50%, var(--color) 0%, rgba(0, 0, 0, 0) 80%);
+  box-shadow:
+    0 0 calc(6px + 6px * var(--dimmer)) rgba(255, 255, 255, calc(0.5 + 0.5 * var(--dimmer))),
+    0 0 calc(12px + 14px * var(--dimmer)) rgba(var(--glow), calc(0.45 + 0.5 * var(--dimmer))),
+    0 0 calc(24px + 20px * var(--dimmer)) rgba(var(--glow), calc(0.25 + 0.4 * var(--dimmer))),
+    inset 0 0 calc(8px + 6px * var(--dimmer)) rgba(255, 255, 255, calc(0.3 + 0.35 * var(--dimmer)));
+  opacity: calc(0.55 + 0.45 * var(--dimmer));
+  transition: background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.stage-lights__light--on {
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.9),
+    0 0 calc(14px + 16px * var(--dimmer)) rgba(var(--glow), calc(0.35 + 0.5 * var(--dimmer))),
+    0 0 calc(28px + 32px * var(--dimmer)) rgba(var(--glow), calc(0.15 + 0.3 * var(--dimmer)));
+}
+
+/* Resplandor exterior */
+.stage-lights__light--on::after {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--glow), 0.5) 0%,
+    rgba(var(--glow), 0.12) 35%,
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(5px);
+  animation: stage-lights-flicker 1.6s infinite ease-in-out;
+}
+
+@keyframes stage-lights-flicker {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  48%      { opacity: 0.72; transform: scale(0.97); }
+  52%      { opacity: 1; transform: scale(1.03); }
+}
+
+/* =============== HACES =============== */
+
+.stage-lights__beam {
+  position: absolute;
+  top: 0;
+  width: 260px;
+  height: 85%;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: opacity 0.18s ease;
+  mix-blend-mode: screen;
+  /* Haces bajo neón y láseres de lectura */
+  z-index: 3;
+  clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+  filter: blur(12px);
+}
+
+.stage-lights__beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 40% 90% at 50% 0%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(var(--beam-rgb), 0.45) 15%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+}
+
+.stage-lights__beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgba(var(--beam-rgb), 0.5) 0%,
+    rgba(var(--beam-rgb), 0.15) 35%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  filter: blur(18px);
+}
+
+/* Halo difuso */
+.stage-lights__halo {
+  position: absolute;
+  top: 0;
+  width: 360px;
+  height: 95%;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: opacity 0.22s ease;
+  mix-blend-mode: screen;
+  z-index: 2;
+  clip-path: polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);
+  filter: blur(36px);
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 0%,
+    rgba(var(--beam-rgb), 0.35) 0%,
+    transparent 70%
+  );
+}
+
+/* Reflejo en el suelo del escenario */
+.stage-lights__reflection {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 28%;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    ellipse 28% 100% at var(--ref-x, 50%) 100%,
+    rgba(var(--beam-rgb), 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-lights__light--on::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-lights {
+    padding: 10px 18px 0;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .stage-lights__set {
+    gap: 8px;
+    padding: 7px 10px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .stage-lights__light {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .stage-lights__light::before {
+    inset: 4px;
+  }
+
+  .stage-lights__beam {
+    width: 140px;
+  }
+
+  .stage-lights__halo {
+    width: 180px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stage-lights {
+    padding: 8px 12px 0;
+    gap: 8px;
+  }
+
+  .stage-lights__set {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .stage-lights__light {
+    width: 24px;
+    height: 24px;
+  }
+
+  .stage-lights__light::before {
+    inset: 3px;
+  }
+}

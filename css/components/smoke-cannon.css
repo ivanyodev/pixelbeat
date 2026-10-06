@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Componente: Cañones de humo CO₂
+   Bloque: smoke-cannons
+   ========================================================================== */
+
+.smoke-cannons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Cañones físicos: bajo neón, sobre black-hole */
+  z-index: 6;
+  overflow: visible;
+}
+
+/* Canvas a pantalla completa del escenario: el humo puede subir sin recorte */
+.smoke-cannons__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Contenedor de cada cañón (posicionado horizontalmente) */
+.smoke-cannons__cannon {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.smoke-cannons__cannon--pos-20 {
+  left: 20%;
+}
+
+.smoke-cannons__cannon--pos-50 {
+  left: 50%;
+}
+
+.smoke-cannons__cannon--pos-80 {
+  left: 80%;
+}
+
+/* Elementos del cañón (metal) */
+.smoke-cannons__head {
+  width: 28px;
+  height: 56px;
+  background: linear-gradient(
+    90deg,
+    var(--cannon-metal-dark) 0%,
+    var(--cannon-metal-bright) 45%,
+    #ffffff 50%,
+    var(--cannon-metal-bright) 55%,
+    var(--cannon-metal-dark) 100%
+  );
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+/* Apertura superior del tubo */
+.smoke-cannons__head::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: radial-gradient(ellipse at center, #050505 60%, #4a505b 100%);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.smoke-cannons__ring {
+  position: absolute;
+  top: 24px;
+  left: -1px;
+  width: 30px;
+  height: 5px;
+  background: linear-gradient(90deg, #111111, #888888, #111111);
+  border-radius: 2px;
+}
+
+.smoke-cannons__joint {
+  width: 18px;
+  height: 10px;
+  background: linear-gradient(90deg, #111111, #444444, #111111);
+  border-radius: 2px;
+}
+
+.smoke-cannons__base {
+  position: relative;
+  width: 42px;
+  height: 12px;
+  background: linear-gradient(180deg, #3a3f47 0%, #1a1c20 100%);
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.smoke-cannons__foot {
+  width: 60px;
+  height: 5px;
+  background: linear-gradient(90deg, #181a1e, #4a4f5a, #181a1e);
+  border-radius: 2px;
+}
+
+/* Indicador LED de estado */
+.smoke-cannons__led {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.smoke-cannons__led--active {
+  background-color: var(--led-color-on);
+  box-shadow: 0 0 8px var(--led-color-on), 0 0 12px var(--led-color-on);
+  animation: smoke-led-pulse 1.5s infinite ease-in-out;
+}
+
+.smoke-cannons__led--inactive {
+  background-color: var(--led-color-off);
+  box-shadow: 0 0 6px var(--led-color-off), 0 0 10px rgba(255, 40, 40, 0.4);
+  animation: none;
+}
+
+@keyframes smoke-led-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateX(-50%) scale(0.85);
+  }
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .smoke-cannons__led--active {
+    animation: none;
+  }
+}

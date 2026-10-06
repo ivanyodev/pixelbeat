@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Variables CSS — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Colores principales */
+  --color-bg: #06030f;
+  --color-bg-stage: #1a0638;
+  --color-bg-bars: #04020a;
+  --color-panel: #120a24;
+  --color-line: #3a1f66;
+  --color-ink: #f4eaff;
+  --color-muted: #9a86c2;
+
+  /* Acentos neón */
+  --color-magenta: #ff2bd6;
+  --color-magenta-dark: #b0009a;
+  --color-cyan: #19f0ff;
+  --color-cyan-dark: #00161a;
+  --color-neon-text: #ffd9f8;
+  --color-white: #fff;
+  --color-peak-stroke: #fff;
+
+  /* Tipografía */
+  --font-display: 'Audiowide', 'Arial Black', sans-serif;
+  --font-body: 'Chakra Petch', system-ui, sans-serif;
+
+  /* Espaciado y radios */
+  --space-xs: 6px;
+  --space-sm: 8px;
+  --space-md: 10px;
+  --space-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-full: 50%;
+
+  /* Sombras y brillos */
+  --shadow-cyan: 0 0 14px var(--color-cyan), inset 0 0 10px #19f0ff44;
+  --shadow-magenta: 0 0 24px #ff2bd655;
+  --glow-magenta: 0 0 6px var(--color-magenta), 0 0 18px var(--color-magenta), 0 0 42px var(--color-magenta), 0 0 80px var(--color-magenta-dark);
+  --glow-peak: 0 0 4px var(--color-white), 0 0 14px var(--color-white), 0 0 36px var(--color-magenta), 0 0 70px var(--color-magenta), 0 0 130px var(--color-cyan);
+
+  /* Z-index — UI flotante por encima de todas las capas del stage (estrobo = 30) */
+  --z-fab: 40;
+  --z-panel: 40;
+
+  /* Transiciones */
+  --transition-panel: transform 0.2s, opacity 0.2s;
+
+  /* Cañones de humo CO₂ */
+  --cannon-metal-bright: #6c7383;
+  --cannon-metal-dark: #121418;
+  --led-color-on: #00ff66;
+  --led-color-off: #ff2828;
+}

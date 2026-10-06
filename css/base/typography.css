@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Tipografía
+   ========================================================================== */
+
+/* Las fuentes se cargan desde Google Fonts en index.html */
+/* Aquí solo se definen utilidades tipográficas si se necesitan */
+
+.u-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

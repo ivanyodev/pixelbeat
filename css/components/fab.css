@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Componente: Floating Action Button
+   Bloque: fab
+   ========================================================================== */
+
+.fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: var(--z-fab);
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-cyan);
+  background: var(--color-panel);
+  color: var(--color-cyan);
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-cyan);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* Icono "X" cuando el panel está abierto */
+.fab--open {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 300;
+}
